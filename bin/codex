@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+source "$(dirname "$(readlink -f "$0")")/../lib.sh"
+# Codex's bubblewrap sandbox can't create namespaces in an unprivileged container;
+# the container is the sandbox, so turn Codex's own one off.
+ai_box_run codex codex -c 'sandbox_mode="danger-full-access"' "$@"

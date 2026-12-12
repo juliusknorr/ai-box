@@ -37,3 +37,15 @@ RUN curl -fsSL -o /tmp/agy.tgz \
     && install -m755 /tmp/agy/antigravity /usr/local/bin/agy \
     && rm -rf /tmp/agy /tmp/agy.tgz
 CMD ["agy"]
+
+FROM base AS claude
+ARG CLAUDE_VERSION=latest
+RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_VERSION}" && npm cache clean --force
+# The global npm prefix isn't writable by the runtime user; update by rebuilding instead.
+ENV DISABLE_AUTOUPDATER=1
+CMD ["claude"]
+
+FROM base AS codex
+ARG CODEX_VERSION=latest
+RUN npm install -g "@openai/codex@${CODEX_VERSION}" && npm cache clean --force
+CMD ["codex"]
