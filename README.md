@@ -37,3 +37,11 @@ It does have network access.
 - `AIBOX_DATA=/path`: change where the per-tool homes are stored.
 - Pin versions: `docker build --target pi --build-arg PI_VERSION=0.73.1 -t ai-box/pi .`
   (also `CLAUDE_VERSION`, `CODEX_VERSION`, `OPENCODE_VERSION=v2.5.1`, and `AGY_VERSION` + `AGY_SHA256` taken from the AUR `antigravity-cli` PKGBUILD).
+
+## Using with T3 Code
+T3 Code starts agent CLIs over stdin/stdout, so these wrappers can stand in for the real binaries.
+Enable the provider (Antigravity, Pi, OpenCode, ...) in T3's settings and point its binary at
+`~/.local/bin/<tool>`, or at `bin/<tool>` in this repo.
+Git worktrees work: the wrapper also mounts the repo's shared `.git` dir.
+Things the container can't reach unless you add them with `AIBOX_DOCKER_ARGS` / `AIBOX_NET=host`:
+T3's MCP tools and attachments, and anything else on the host.

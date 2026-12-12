@@ -30,6 +30,15 @@ ai_box_run() {
     -v "$workdir:$workdir"   # same path inside, so paths in output match the host
     -w "$workdir"
   )
+
+  # Inside a git repo: also mount the repo root, and the shared .git dir when it lives
+  # elsewhere (git worktrees, e.g. T3 Code threads), so git works in the container.
+  local top common
+  if top="$(git -C "$workdir" rev-parse --show-toplevel 2>/dev/null)"; then
+    common="$(git -C "$workdir" rev-parse --path-format=absolute --git-common-dir)"
+    [[ "$top" != "$workdir" ]] && args+=(-v "$top:$top")
+    case "$common/" in "$top"/*) ;; *) args+=(-v "$common:$common") ;; esac
+  fi
   [[ -t 0 && -t 1 ]] && args+=(-it) || args+=(-i)
 
   # Forward API keys only if they're set on the host.
