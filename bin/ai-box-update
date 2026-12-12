@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Rebuild images (pulls latest npm versions). Usage: ai-box-update [opencode|pi|agy ...]
+source "$(dirname "$(readlink -f "$0")")/../lib.sh"
+tools=("$@"); [[ ${#tools[@]} -eq 0 ]] && tools=(opencode pi agy)
+for t in "${tools[@]}"; do ai_box_build "$t" --pull --no-cache; done
